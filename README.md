@@ -79,6 +79,8 @@ on conflict do nothing;
 
 ## Desplegar en Vercel
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/marceloaliaga102-bot/patos-arcade)
+
 El repo es 100 % estático, así que Vercel lo sirve sin configuración:
 
 1. [vercel.com/new](https://vercel.com/new) → importar el repositorio `patos-arcade`.
