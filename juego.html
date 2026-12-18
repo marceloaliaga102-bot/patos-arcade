@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jugar — PATOS</title>
+<meta name="theme-color" content="#070a0e">
+<link rel="icon" href="./assets/img/duck.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+
+<header class="topbar shell">
+  <a class="brand" href="./index.html">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M7 44c6 0 9-2 12-6 3-5 8-8 14-8 3 0 5 1 6 3l7-1c2 0 3 1 3 3s-2 4-5 5l-6 1c-2 6-8 10-15 10H10a3 3 0 0 1-3-3z" fill="currentColor"/>
+      <circle cx="41" cy="23" r="9" fill="currentColor"/>
+      <path d="M49 20l12 4-12 4z" fill="#ff5b36"/>
+      <circle cx="43" cy="21" r="1.9" fill="#070a0e"/>
+    </svg>
+    PATOS <span class="brand-tag">arcade</span>
+  </a>
+  <div class="topbar-right">
+    <span class="pill is-online" id="backend-pill">—</span>
+    <button class="icon-btn" id="sound-btn" type="button" title="Sonido" aria-label="Activar o desactivar sonido"></button>
+  </div>
+</header>
+
+<main class="shell game-layout">
+
+  <section>
+    <div class="hud">
+      <div class="hud-cell">
+        <span class="hud-label">Puntaje</span>
+        <div class="hud-value" id="hud-score">0</div>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Tiempo</span>
+        <div class="hud-value" id="hud-time">60</div>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Combo</span>
+        <div class="hud-value" id="hud-combo">x1</div>
+      </div>
+      <div class="hud-cell">
+        <span class="hud-label">Cargas</span>
+        <div class="shells" id="hud-shells" aria-label="Municiones">
+          <span class="pellet"></span><span class="pellet"></span><span class="pellet"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <canvas id="game" aria-label="Zona de juego: tiro al pato"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <div class="overlay-inner">
+          <span class="eyebrow" style="margin:0">Ronda de 60 segundos</span>
+          <h2>¿Listo para disparar?</h2>
+          <p>Los patos cruzan la pantalla y se aceleran con el tiempo. Tienes tres tiros por carga con recarga automática.</p>
+          <div class="overlay-keys">
+            <kbd>Clic / toque</kbd>
+            <span class="tiny">disparar</span>
+            <kbd>Espacio</kbd>
+            <span class="tiny">disparar en la mira</span>
+          </div>
+          <button class="btn" id="btn-start" type="button">Empezar ronda</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay-end" hidden>
+        <div class="overlay-inner">
+          <span class="record-badge" id="record-badge" hidden>Nuevo récord</span>
+          <h2>Ronda terminada</h2>
+          <div class="result-grid">
+            <div class="result-cell"><b id="res-score">0</b><span>Puntaje</span></div>
+            <div class="result-cell"><b id="res-hits">0</b><span>Patos</span></div>
+            <div class="result-cell"><b id="res-acc">0%</b><span>Precisión</span></div>
+          </div>
+          <p id="res-note">—</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+            <button class="btn" id="btn-again" type="button">Otra ronda</button>
+            <a class="btn ghost" href="./index.html">Cambiar jugador</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="stack">
+    <div class="card side-card">
+      <div class="player-chip" id="player-chip">
+        <span class="avatar" id="player-avatar">?</span>
+        <div class="who">
+          <b id="player-name">—</b>
+          <span id="player-kind">—</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:4px">
+        <span class="tiny mono" style="letter-spacing:.12em;text-transform:uppercase">Tu récord local</span>
+        <b class="mono" style="font-size:24px" id="player-best">0</b>
+      </div>
+    </div>
+
+    <div class="card side-card" id="leaderboard">
+      <h3>Ranking</h3>
+      <ol class="rank-list" id="rank-list">
+        <li class="tiny" style="padding:8px 6px">Cargando…</li>
+      </ol>
+    </div>
+
+    <div class="card side-card">
+      <h3>Cómo se puntúa</h3>
+      <ul class="tiny" style="margin:0;padding-left:16px;display:grid;gap:6px;line-height:1.5">
+        <li>Pato común: <b style="color:var(--ink)">100</b> puntos.</li>
+        <li>Pato dorado: <b style="color:var(--ink)">300</b> puntos.</li>
+        <li>Cada 3 aciertos seguidos sube el multiplicador, hasta x5.</li>
+        <li>Fallar o dejar escapar un pato reinicia el combo.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script type="module" src="./assets/js/game.js"></script>
+</body>
+</html>

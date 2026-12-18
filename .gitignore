@@ -1,0 +1,4 @@
+supabase/.temp/
+.vercel/
+.DS_Store
+Thumbs.db
