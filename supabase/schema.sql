@@ -162,16 +162,25 @@ create trigger on_auth_user_created
 
 -- ----------------------------------------------------------------------------
 -- 6. Cuenta de administrador
---    admin@patos.app  /  Pato-Bravo-2026-7Qk9
---    (cámbialos aquí si quieres otros; también en assets/js/config.js ->
---     DEMO_ADMIN solo aplica en modo local, no a Supabase)
+--    IMPORTANTE: este archivo es público. La contraseña real NO va en el repo.
+--    Antes de ejecutar, reemplaza 'CAMBIA-ESTA-CONTRASEÑA' por la contraseña
+--    que te entregaron por privado (o crea el usuario en Authentication → Users
+--    y salta este bloque; luego ejecuta el insert de public.admins de abajo).
+--    Ojo: assets/js/config.js -> DEMO_ADMIN es solo para modo local y NO es
+--    la contraseña real de Supabase.
 -- ----------------------------------------------------------------------------
 do $$
 declare
   admin_email text := 'admin@patos.app';
-  admin_pass  text := 'Pato-Bravo-2026-7Qk9';
+  admin_pass  text := 'CAMBIA-ESTA-CONTRASEÑA';
   uid uuid;
 begin
+  -- Si no se reemplazó el marcador, no se crea un admin con contraseña conocida.
+  if admin_pass = 'CAMBIA-ESTA-CONTRASEÑA' then
+    raise notice 'Admin no creado: reemplaza CAMBIA-ESTA-CONTRASEÑA por la contraseña real y vuelve a ejecutar.';
+    return;
+  end if;
+
   select id into uid from auth.users where email = admin_email limit 1;
 
   if uid is null then
